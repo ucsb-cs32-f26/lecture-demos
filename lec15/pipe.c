@@ -5,8 +5,10 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+// parent (write) ----> (read) child
+
 int main(void) {
-    int pipefd[2];
+    int pipefd[2];  // pipefd[0] = READ fd, pipefd[1] = WRITE fd
     char buffer[100];
 
     // 1. Create the pipe before forking, so both processes get both ends
